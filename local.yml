@@ -63,6 +63,10 @@
       ansible.builtin.import_tasks: tasks/uv.yml
       tags: uv
 
+    - name: Compiler cache (ccache)
+      ansible.builtin.import_tasks: tasks/ccache.yml
+      tags: ccache
+
     - name: Codex
       ansible.builtin.import_tasks: tasks/codex.yml
       tags: codex

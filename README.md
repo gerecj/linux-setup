@@ -87,6 +87,9 @@ Ubuntu's crash reporter, apport, is turned off (`tasks/apport.yml`): it handles 
 one at a time, at a second or more each, which slows down test suites that crash
 programs on purpose. `sudo systemctl enable --now apport` turns it back on.
 
+ccache keeps up to 20 GiB (`tasks/ccache.yml`, in `~/.config/ccache/ccache.conf`)
+instead of its default 5 GiB, which a few checkouts of a C++/LLVM project fill.
+
 "You" means the user who ran the playbook; those tools live under your home
 directory. pnpm doesn't depend on the Node version and switches to the version a
 project pins. Being in the `docker` group is effectively root access.
