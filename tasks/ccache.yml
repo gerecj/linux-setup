@@ -1,0 +1,11 @@
+---
+# ccache itself comes from tasks/packages.yml. Its default 5 GiB fills up with a few
+# checkouts of a C++/LLVM project and evicts what other worktrees would reuse.
+# For the user running the playbook: ~/.config/ccache/ccache.conf.
+- name: Raise ccache's size limit to 20 GiB
+  ansible.builtin.lineinfile:
+    path: ~/.config/ccache/ccache.conf
+    regexp: '^max_size\s*='
+    line: max_size = 20G
+    create: true
+    mode: '0644'

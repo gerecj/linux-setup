@@ -3,6 +3,7 @@
   ansible.builtin.apt:
     name:
       - build-essential
+      - ccache
       - curl
       - git
       - htop
